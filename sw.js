@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'field-archive-v1.0.0';
+const CACHE_VERSION = 'field-archive-v2.0.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const STATIC_ASSETS = [
   './assets/bg/bg_type.jpg',
   './assets/icons/icon_add.png',
   './assets/icons/icon_back.png',
+  './assets/icons/icon_return.png',
   './assets/icons/icon_deepreview.png',
   './assets/icons/icon_nextstep.png',
   './assets/icons/icon_playaudio.png',
