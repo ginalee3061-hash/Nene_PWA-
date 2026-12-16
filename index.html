@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <title>Field Archive · Polaroid Memory Museum</title>
+  <title>Nene · Polaroid Memory Museum</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
 :root {
@@ -2747,7 +2747,7 @@
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
     .ae-booth-arch::after {
-      content: 'FIELD ARCHIVE · KEEPSAKE BOOTH';
+      content: 'NENE · KEEPSAKE BOOTH';
       position: absolute;
       top: 14px;
       left: 0;
@@ -5118,29 +5118,317 @@
       color: #FAF5EB;
     }
 
+  
+    /* Mobile-First Fullscreen Adaptation */
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 540px) {
+      body {
+        padding: 0 !important;
+        background: #231b15 !important;
+      }
+      .phone-frame {
+        width: 100vw !important;
+        width: 100dvw !important;
+        max-width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .ct-header, .st-header, .wt-hud, .mg-hud-top {
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+      }
+    }
+    @media (min-width: 541px) {
+      .phone-frame {
+        height: min(844px, calc(100dvh - 24px)) !important;
+        max-height: calc(100dvh - 24px) !important;
+      }
+    }
+
+    /* Album Delete Button on Hanging Polaroid */
+    .ct-alb-del-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(35, 27, 21, 0.78);
+      color: #FAF5EB;
+      border: 1.5px solid rgba(250, 245, 235, 0.7);
+      font-size: 13px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 12;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      padding: 0;
+    }
+    .ct-alb-del-btn:hover {
+      background: #A64F3A;
+    }
+
+    /* Enlarged Camera & Bottom Action Bar in Blank Space Below */
+    .dr-camera-rig {
+      width: auto !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .dr-camera-rig.is-active {
+      transform: translateY(0px) scale(1) !important;
+    }
+    .dr-cam-shell {
+      width: min(334px, 88vw) !important;
+      height: auto !important;
+      aspect-ratio: 520 / 951;
+      max-height: 75dvh;
+    }
+    .dr-cam-bottom-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      z-index: 8;
+      padding-bottom: max(4px, env(safe-area-inset-bottom));
+    }
+    .dr-cam-bottom-actions .dr-upload-pill {
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(250, 245, 235, 0.14) !important;
+      border: 1px solid rgba(250, 245, 235, 0.32) !important;
+      color: #FAF5EB;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+  
+    /* 2. Unified Gaussian Blur Backdrops */
+    .st-modal-backdrop,
+    #modalRoot,
+    .wt-logbook-drawer,
+    .dr-overlay,
+    .ep-ritual-stage,
+    .ae-win-backdrop {
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    .st-shell {
+      background: rgba(24, 19, 16, 0.9) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* 3. Monospace Font for Small Auxiliary Text (<= 12px) */
+    #phoneFrame .ct-card-meta,
+    #phoneFrame .ct-mode-pill,
+    #phoneFrame .st-group-label,
+    #phoneFrame .st-row-sub,
+    #phoneFrame .st-badge-pill,
+    #phoneFrame .wt-uarc-hint,
+    #phoneFrame .wt-uarc-dot-lbl,
+    #phoneFrame .wt-history-badge,
+    #phoneFrame .dk-date,
+    #phoneFrame .ep-pass-date,
+    #phoneFrame .ep-pass-en,
+    #phoneFrame .ep-congrats-tag,
+    #phoneFrame .ae-ticket-serial,
+    #phoneFrame .ae-ticket-meta,
+    #phoneFrame .ae-parallax-tip,
+    #phoneFrame .dr-vf-label,
+    #phoneFrame .dr-stamp-date,
+    #phoneFrame .text-\[9px\],
+    #phoneFrame .text-\[10px\],
+    #phoneFrame .text-\[11px\],
+    #phoneFrame .text-xs {
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace !important;
+    }
+
+    /* 4. Edit Mode & Drag-Down-to-Delete Zone */
+    .ct-edit-btn.is-active {
+      background: #A64F3A !important;
+      color: #FAF5EB !important;
+      border-color: #FAF5EB !important;
+    }
+    #deskPlane.is-edit-mode .ct-card-polaroid {
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(238, 210, 145, 0.72);
+      cursor: grab;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.22s ease;
+    }
+    #deskPlane.is-edit-mode .ct-card-polaroid::after {
+      content: '↓ DRAG DOWN';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: #EED291;
+      background: rgba(24, 19, 16, 0.78);
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .ct-dragging-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform-origin: center center;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      filter: drop-shadow(0 20px 34px rgba(0,0,0,0.55));
+    }
+    .ct-delete-zone {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      height: 68px;
+      border-radius: 18px;
+      background: rgba(35, 22, 20, 0.84);
+      border: 1.5px dashed rgba(244, 239, 230, 0.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(250, 245, 235, 0.86);
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      z-index: 28;
+      opacity: 0;
+      transform: translate3d(0, 110%, 0);
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #deskPlane.is-edit-mode .ct-delete-zone {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+    .ct-delete-zone.is-hot {
+      background: rgba(166, 54, 42, 0.92);
+      border-color: #FAF5EB;
+      border-style: solid;
+      color: #FAF5EB;
+      transform: translate3d(0, -4px, 0) scale(1.03) !important;
+      box-shadow: 0 12px 28px rgba(166, 54, 42, 0.55);
+    }
+
+    /* 6. Collectible Badges Accordion (Smooth Expand / Collapse) */
+    .st-accordion-card {
+      border-radius: 16px;
+      background: rgba(250, 245, 235, 0.06);
+      border: 1px solid rgba(250, 245, 235, 0.12);
+      overflow: hidden;
+    }
+    .st-accordion-head {
+      width: 100%;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: none;
+      color: #FAF5EB;
+      cursor: pointer;
+    }
+    .st-accordion-chevron {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 13px;
+      color: rgba(250, 245, 235, 0.65);
+    }
+    .st-accordion-card.is-open .st-accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .st-accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    .st-accordion-card.is-open .st-accordion-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .st-accordion-inner {
+      overflow: hidden;
+    }
+    .st-accordion-pad {
+      padding: 0 12px 12px;
+    }
+
+    /* 8. Bidirectional Enter & Exit Transitions for Modals & Drawers */
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalCardIn {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .st-modal-backdrop,
+    #modalRoot:not(.hidden) {
+      animation: modalFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .st-modal-backdrop .st-modal-card,
+    .st-modal-backdrop .wc-stage,
+    #modalRoot:not(.hidden) > div {
+      animation: modalCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .st-modal-backdrop.is-exiting,
+    #modalRoot.is-exiting {
+      opacity: 0 !important;
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .st-modal-backdrop.is-exiting .st-modal-card,
+    .st-modal-backdrop.is-exiting .wc-stage,
+    #modalRoot.is-exiting > div {
+      opacity: 0 !important;
+      transform: scale(0.93) translateY(8px) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+    }
+    .wt-logbook-drawer {
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wt-logbook-drawer .wt-logbook-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wt-logbook-drawer.is-exiting {
+      opacity: 0;
+    }
+    .wt-logbook-drawer.is-exiting .wt-logbook-panel {
+      transform: translateY(36px);
+    }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Dodum&family=Hahmlet:wght@500;700&family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Nunito:wght@500;700&family=Schoolbell&family=Special+Elite&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#263138" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Field Archive" />
+  <meta name="apple-mobile-web-app-title" content="Nene" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
 </head>
 <body>
-
-  <!-- Tiny External Prototype Helper Bar -->
-  <div class="w-full max-w-[394px] flex items-center justify-between gap-2 mb-2 px-1 text-[11px] text-stone-400">
-    <div class="flex items-center gap-1.5 min-w-0">
-      <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-      <span id="statusIndicator" class="truncate text-stone-200 font-medium">Desk Workbench · Home</span>
-    </div>
-    <div class="flex items-center gap-1.5 shrink-0">
-      <button id="btnSoundToggle" type="button" class="px-2 py-1 rounded-md bg-stone-800/90 text-stone-300 border border-stone-700 hover:bg-stone-700" title="Toggle tactile sound">🔊 Sound</button>
-      <button id="btnQuickFillClips" type="button" class="px-2 py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/35 hover:bg-amber-500/30">⚡ Fill 3 Stamps</button>
-      <button id="btnResetAll" type="button" class="px-2 py-1 rounded-md bg-stone-800 text-stone-300 border border-stone-700 hover:bg-stone-700">Reset</button>
-    </div>
-  </div>
 
   <!-- Mobile App Viewport -->
   <div class="phone-frame" id="phoneFrame">
@@ -5236,13 +5524,7 @@
         </div>
 
         <div class="dr-cam-shell">
-          <div class="dr-cam-top-actions">
-            <label class="dr-upload-pill" style="background:rgba(20,16,13,0.72);backdrop-filter:blur(6px);">
-              Upload Photo
-              <input type="file" id="drFileInput" accept="image/*" hidden />
-            </label>
-            <button type="button" id="drVfSwitchBtn" class="dr-upload-pill" style="background:rgba(20,16,13,0.72);backdrop-filter:blur(6px);">Live / Scene</button>
-          </div>
+
 
           <div class="dr-cam-vf-window" id="drViewfinderScreen">
             <video id="drLiveVideo" class="dr-cam-vf-video hidden" autoplay playsinline muted></video>
@@ -5260,6 +5542,13 @@
           <button class="dr-cam-shutter-img-btn" id="drCamShutterBtn" type="button" title="Capture &amp; Next Step">
             <img id="drCamShutterImg" src="" alt="Capture" />
           </button>
+        </div>
+        <div class="dr-cam-bottom-actions">
+          <label class="dr-upload-pill">
+            Upload Photo
+            <input type="file" id="drFileInput" accept="image/*" hidden />
+          </label>
+          <button type="button" id="drVfSwitchBtn" class="dr-upload-pill">Live / Scene</button>
         </div>
       </div>
 
@@ -5558,8 +5847,9 @@
           uiLang: 'English',
           targetLang: 'en'
         },
-        onboardingOpen: false,
         settingsModal: null,
+        badgesExpanded: false,
+        curtainEditMode: false,
         weeklyCardOpen: false,
         weeklyCardUnfolded: false,
         achievements: {
@@ -5771,7 +6061,134 @@
       };
     }
 
-    let state = createInitialState();
+    const STORAGE_KEY = 'field_archive_v3_state';
+
+    function createLangPack(lang) {
+      if (lang === 'ja') {
+        return {
+          albums: [
+            { id: 'alb_ja_w1', type: 'word', name: '日常の言葉', color: '#475A44' },
+            { id: 'alb_ja_d1', type: 'dialogue', name: '喫茶店・街角', color: '#785A46' }
+          ],
+          cards: [
+            {
+              id: 'c_ja_1', type: 'word', albumId: 'alb_ja_w1',
+              photoUrl: PRESET_PHOTOS[1].url,
+              content: '木漏れ日', meaning: 'Sunlight filtering through leaves',
+              thoughts: '代々木公園を歩いていた午後、葉の間から落ちる光がとても綺麗だった。',
+              date: '2026.12.16', passCount: 0, stamped: false, inClip: false
+            },
+            {
+              id: 'c_ja_2', type: 'dialogue', albumId: 'alb_ja_d1',
+              photoUrl: PRESET_PHOTOS[0].url,
+              promptText: 'ご注文はお決まりですか？',
+              standardReply: 'オーツラテを一つお願いします。',
+              thoughts: '近所のロースタリーで初めてメモを見ずに注文できた日。',
+              date: '2026.12.16', passCount: 0, stamped: false, inClip: false
+            }
+          ],
+          clips: [null, null, null],
+          exhibits: [],
+          exhibitions: [],
+          expeditionLogs: []
+        };
+      }
+      if (lang === 'ko') {
+        return {
+          albums: [
+            { id: 'alb_ko_w1', type: 'word', name: '일상 단어장', color: '#475A44' },
+            { id: 'alb_ko_d1', type: 'dialogue', name: '카페 · 산책', color: '#785A46' }
+          ],
+          cards: [
+            {
+              id: 'c_ko_1', type: 'word', albumId: 'alb_ko_w1',
+              photoUrl: PRESET_PHOTOS[1].url,
+              content: '소확행', meaning: 'Small but certain happiness',
+              thoughts: '따뜻한 오후 햇살 아래에서 잠깐 쉬어가는 시간.',
+              date: '2026.12.16', passCount: 0, stamped: false, inClip: false
+            },
+            {
+              id: 'c_ko_2', type: 'dialogue', albumId: 'alb_ko_d1',
+              photoUrl: PRESET_PHOTOS[0].url,
+              promptText: '주문 도와드릴까요?',
+              standardReply: '오트 라떼 한 잔만 부탁드려요.',
+              thoughts: '성수동 카페에서 자연스럽게 주문했던 오후.',
+              date: '2026.12.16', passCount: 0, stamped: false, inClip: false
+            }
+          ],
+          clips: [null, null, null],
+          exhibits: [],
+          exhibitions: [],
+          expeditionLogs: []
+        };
+      }
+      const base = createInitialState();
+      return {
+        albums: base.albums,
+        cards: base.cards,
+        clips: base.clips,
+        exhibits: base.exhibits,
+        exhibitions: base.exhibitions,
+        expeditionLogs: base.expeditionLogs
+      };
+    }
+
+    function snapshotActiveLangPack(st) {
+      return {
+        albums: JSON.parse(JSON.stringify(st.albums || [])),
+        cards: JSON.parse(JSON.stringify(st.cards || [])),
+        clips: JSON.parse(JSON.stringify(st.clips || [null, null, null])),
+        exhibits: JSON.parse(JSON.stringify(st.exhibits || [])),
+        exhibitions: JSON.parse(JSON.stringify(st.exhibitions || [])),
+        expeditionLogs: JSON.parse(JSON.stringify(st.expeditionLogs || []))
+      };
+    }
+
+    function loadPersistedState() {
+      const base = createInitialState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            const merged = Object.assign(base, parsed);
+            merged.settings = Object.assign(createInitialState().settings, parsed.settings || {});
+            merged.achievements = Object.assign(createInitialState().achievements, parsed.achievements || {});
+            merged.weeklyCheckins = Object.assign(createInitialState().weeklyCheckins, parsed.weeklyCheckins || {});
+            merged.langStores = parsed.langStores || {};
+            merged.overlay = null;
+            merged.settingsModal = null;
+            merged.weeklyCardOpen = false;
+            return merged;
+          }
+        }
+      } catch (_) {}
+      base.langStores = { en: snapshotActiveLangPack(base) };
+      return base;
+    }
+
+    function saveState() {
+      try {
+        if (!state.langStores) state.langStores = {};
+        const curLang = (state.settings && state.settings.targetLang) || 'en';
+        state.langStores[curLang] = snapshotActiveLangPack(state);
+        const toSave = {
+          settings: state.settings,
+          achievements: state.achievements,
+          weeklyCheckins: state.weeklyCheckins,
+          albums: state.albums,
+          cards: state.cards,
+          clips: state.clips,
+          exhibits: state.exhibits,
+          exhibitions: state.exhibitions,
+          expeditionLogs: state.expeditionLogs,
+          langStores: state.langStores
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (_) {}
+    }
+
+    let state = loadPersistedState();
     let mediaRecorder = null;
     let recordChunks = [];
 
@@ -5878,7 +6295,7 @@
       } else if (state.overlay === 'dialogue_test') {
         text = state.dlgTest.step === 'input' ? 'Scene Practice · Reply' : state.dlgTest.step === 'compare' ? 'Scene Practice · Highlight' : 'Scene Practice · AI Review';
       }
-      document.getElementById('statusIndicator').textContent = text;
+      return text;
     }
 
     // =========================================================================
@@ -5930,6 +6347,7 @@
             <span id="ctModeName">Words · Front</span>
           </div>
           <div class="flex items-center gap-1.5">
+            <button class="ct-museum-seal ct-edit-btn" id="ctEditBtn" type="button" title="Edit Albums">Edit</button>
             <button class="ct-museum-seal" id="ctSettingsBtn" type="button" title="Settings">⚙</button>
             <button class="ct-museum-seal" id="ctMuseumBtn" type="button">Gallery</button>
           </div>
@@ -6030,7 +6448,25 @@
         </footer>
       `;
 
+      // Inject bottom drag-down Delete Zone for Edit mode
+      if (!document.getElementById('ctDeleteZone')) {
+        const dz = document.createElement('div');
+        dz.id = 'ctDeleteZone';
+        dz.className = 'ct-delete-zone';
+        dz.innerHTML = '<span>🗑</span><span id="ctDeleteZoneText">Drag album down here to delete</span>';
+        desk.appendChild(dz);
+      }
+
       // Bind static curtain controls once
+      const editBtn = document.getElementById('ctEditBtn');
+      if (editBtn) editBtn.onclick = () => {
+        playSFX('key');
+        state.curtainEditMode = !state.curtainEditMode;
+        const dp = document.getElementById('deskPlane');
+        if (dp) dp.classList.toggle('is-edit-mode', state.curtainEditMode);
+        editBtn.classList.toggle('is-active', state.curtainEditMode);
+        editBtn.textContent = state.curtainEditMode ? 'Done' : 'Edit';
+      };
       document.getElementById('ctSettingsBtn').onclick = () => {
         playSFX('flip');
         state.overlay = 'settings';
@@ -6282,6 +6718,7 @@
           cardHTML,
           idx,
           (ev) => {
+            if (state.curtainEditMode) return;
             if (Math.abs(curtain.dragDist) > 8) return;
             const pol = ev && ev.currentTarget ? ev.currentTarget.querySelector('.ct-card-polaroid') : null;
             window.__heroMorphRect = pol ? pol.getBoundingClientRect() : null;
@@ -6299,6 +6736,68 @@
             }
           }
         );
+
+        // Bind Drag-Down-to-Delete when Edit mode is active
+        const unitsArr = curtain.tracks[trackKey].units;
+        const unitObj = unitsArr[unitsArr.length - 1];
+        if (unitObj && unitObj.el) {
+          const cardEl = unitObj.el.querySelector('.ct-card-polaroid');
+          if (cardEl) {
+            cardEl.addEventListener('pointerdown', (e) => {
+              if (!state.curtainEditMode) return;
+              e.stopPropagation();
+              const startX = e.clientX;
+              const startY = e.clientY;
+              const rect = cardEl.getBoundingClientRect();
+              const ghost = cardEl.cloneNode(true);
+              ghost.className = 'ct-card-polaroid ct-dragging-ghost';
+              ghost.style.width = rect.width + 'px';
+              ghost.style.height = rect.height + 'px';
+              ghost.style.left = rect.left + 'px';
+              ghost.style.top = rect.top + 'px';
+              document.body.appendChild(ghost);
+              cardEl.style.opacity = '0.22';
+
+              const dz = document.getElementById('ctDeleteZone');
+              const dzText = document.getElementById('ctDeleteZoneText');
+              let isOverDelete = false;
+
+              const onMove = (mv) => {
+                const dx = mv.clientX - startX;
+                const dy = mv.clientY - startY;
+                const tilt = Math.max(-10, Math.min(10, dx * 0.08));
+                const over = dz ? (mv.clientY >= dz.getBoundingClientRect().top - 22) : (dy > 130);
+                isOverDelete = over;
+                ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${tilt}deg) scale(${over ? 0.82 : 1.04})`;
+                if (dz) dz.classList.toggle('is-hot', over);
+                if (dzText) dzText.textContent = over ? `Release to delete “${item.title}”` : 'Drag album down here to delete';
+              };
+
+              const onUp = () => {
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+                window.removeEventListener('pointercancel', onUp);
+                if (dz) dz.classList.remove('is-hot');
+                if (dzText) dzText.textContent = 'Drag album down here to delete';
+
+                if (isOverDelete) {
+                  ghost.style.transform += ' scale(0.25)';
+                  ghost.style.opacity = '0';
+                  setTimeout(() => { if (ghost.parentNode) ghost.remove(); }, 210);
+                  deleteAlbumImmediately(item.album);
+                } else {
+                  cardEl.style.opacity = '1';
+                  ghost.style.opacity = '0';
+                  setTimeout(() => { if (ghost.parentNode) ghost.remove(); }, 180);
+                }
+              };
+
+              window.addEventListener('pointermove', onMove);
+              window.addEventListener('pointerup', onUp);
+              window.addEventListener('pointercancel', onUp);
+            });
+          }
+        }
       });
 
       // Trailing empty clip (+ New Album)
@@ -6476,16 +6975,21 @@
       if (!curtain.mounted) {
         mountDeskCurtainDOM();
       }
-      // Rebuild hanging album units only when albums or card counts changed
-      const sig = state.albums.map(a => `${a.id}:${a.type}:${a.name}:${state.cards.filter(c => c.albumId === a.id).length}`).join('|');
+      // Always rebuild hanging album units whenever albums/cards/language changed
+      const langKey = (state.settings && state.settings.targetLang) || 'en';
+      const sig = langKey + '::' + state.albums.map(a => `${a.id}:${a.type}:${a.name}:${state.cards.filter(c => c.albumId === a.id).length}`).join('|');
       if (sig !== curtain.dataSig) {
-        const firstBuild = curtain.dataSig === '';
         curtain.dataSig = sig;
-        if (!firstBuild) {
-          buildCurtainTrack('words', false);
-          buildCurtainTrack('scenes', false);
-          renderCurtainBeads();
-        }
+        buildCurtainTrack('words', false);
+        buildCurtainTrack('scenes', false);
+        renderCurtainBeads();
+      }
+      const dp = document.getElementById('deskPlane');
+      const editBtn = document.getElementById('ctEditBtn');
+      if (dp) dp.classList.toggle('is-edit-mode', !!state.curtainEditMode);
+      if (editBtn) {
+        editBtn.classList.toggle('is-active', !!state.curtainEditMode);
+        editBtn.textContent = state.curtainEditMode ? 'Done' : 'Edit';
       }
 
       // Sync bottom-left Exhibition Pass ticket & glowing curate seal
@@ -7445,7 +7949,7 @@
 
       ctx.fillStyle = '#A64F3A';
       ctx.font = 'bold 18px Nunito, sans-serif';
-      ctx.fillText('FIELD ARCHIVE · WEEKLY CHECK-IN', 64, 92);
+      ctx.fillText('NENE · WEEKLY CHECK-IN', 64, 92);
       ctx.fillStyle = '#2D251E';
       ctx.font = 'bold 38px "Special Elite", serif';
       ctx.fillText("Nene's Memory Desk", 64, 142);
@@ -7541,34 +8045,39 @@
 
       ctx.fillStyle = '#6B665F';
       ctx.font = '14px Nunito, sans-serif';
-      ctx.fillText('Field Archive · Memory Museum v1.0', 64, 845);
+      ctx.fillText('Nene · Memory Museum v1.0', 64, 845);
 
       return canvas.toDataURL('image/png');
     }
 
     function applyTargetLanguage(lang) {
+      const prevLang = (state.settings && state.settings.targetLang) || 'en';
+      if (!state.langStores) state.langStores = {};
+      state.langStores[prevLang] = snapshotActiveLangPack(state);
+
+      const pack = state.langStores[lang]
+        ? JSON.parse(JSON.stringify(state.langStores[lang]))
+        : createLangPack(lang);
+
       state.settings.targetLang = lang;
+      state.albums = pack.albums || [];
+      state.cards = pack.cards || [];
+      state.clips = pack.clips || [null, null, null];
+      state.exhibits = pack.exhibits || [];
+      state.exhibitions = pack.exhibitions || [];
+      state.expeditionLogs = pack.expeditionLogs || [];
+      state.deckAlbumId = null;
+      state.deckCardIdx = 0;
+
       if (!state.achievements) state.achievements = { langsTried: ['en'], ace: false };
       if (!state.achievements.langsTried.includes(lang)) {
         state.achievements.langsTried.push(lang);
       }
-      const sample = LANG_SAMPLES[lang] || LANG_SAMPLES.en;
-      if (state.cards && state.cards[0]) {
-        state.cards[0].content = state.cards[0].type === 'word' ? sample.word : state.cards[0].content;
-        state.cards[0].meaning = state.cards[0].type === 'word' ? sample.meaning : state.cards[0].meaning;
-        state.cards[0].thoughts = sample.diary;
-        if (state.cards[0].type === 'dialogue') state.cards[0].standardReply = sample.reply;
+      if (typeof curtain !== 'undefined') {
+        curtain.dataSig = '';
       }
-      const wCard = (state.cards || []).find(c => c.type === 'word');
-      if (wCard) {
-        wCard.content = sample.word;
-        wCard.meaning = sample.meaning;
-        wCard.thoughts = sample.diary;
-      }
-      const dCard = (state.cards || []).find(c => c.type === 'dialogue');
-      if (dCard) {
-        dCard.standardReply = sample.reply;
-        dCard.thoughts = sample.diary;
+      if (typeof museumPhys !== 'undefined') {
+        museumPhys.corridorSig = '';
       }
       saveState();
     }
@@ -7592,30 +8101,39 @@
 
           <div class="st-scroll">
             <div class="st-profile-card">
-              <div class="st-avatar">FA</div>
+              <div class="st-avatar">NE</div>
               <div class="min-w-0 flex-1">
-                <div class="text-base font-bold text-[#FAF5EB]">Field Collector</div>
+                <div class="text-base font-bold text-[#FAF5EB]">Nene Collector</div>
                 <div class="text-xs text-[#EED291]/85">Collecting everyday moments · Memory Desk</div>
               </div>
               <button type="button" id="stOpenWeeklyCardBtn" class="px-2.5 py-1.5 rounded-xl bg-[#A64F3A] text-[#FAF5EB] text-[11px] font-bold border border-[#FAF5EB]/25 shrink-0">Weekly Card ›</button>
             </div>
 
-            <div>
-              <div class="st-group-label flex items-center justify-between">
-                <span>Collectible Badges</span>
-                <span>${getCollectibleBadges().filter(b => b.unlocked).length} / 5</span>
-              </div>
-              <div class="st-badges-grid">
-                ${getCollectibleBadges().map(b => `
-                  <div class="st-badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}">
-                    <div class="st-badge-icon">${b.svg}</div>
-                    <div class="min-w-0">
-                      <div class="st-badge-title">${esc(b.title)}</div>
-                      <div class="st-badge-sub">${esc(b.sub)}</div>
+            <div class="st-accordion-card ${state.badgesExpanded ? 'is-open' : ''}" id="stBadgesAccordion">
+              <button type="button" class="st-accordion-head" id="stBadgesToggle">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-[#FAF5EB]">Collectible Badges</span>
+                  <span class="st-badge-pill is-unlocked">${getCollectibleBadges().filter(b => b.unlocked).length} / 5</span>
+                </div>
+                <span class="st-accordion-chevron">▾</span>
+              </button>
+              <div class="st-accordion-body">
+                <div class="st-accordion-inner">
+                  <div class="st-accordion-pad">
+                    <div class="st-badges-grid">
+                      ${getCollectibleBadges().map(b => `
+                        <div class="st-badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}">
+                          <div class="st-badge-icon">${b.svg}</div>
+                          <div class="min-w-0">
+                            <div class="st-badge-title">${esc(b.title)}</div>
+                            <div class="st-badge-sub">${esc(b.sub)}</div>
+                          </div>
+                          <span class="st-badge-pill ${b.unlocked ? 'is-unlocked' : 'is-locked'}">${b.unlocked ? '✓' : esc(b.progress)}</span>
+                        </div>
+                      `).join('')}
                     </div>
-                    <span class="st-badge-pill ${b.unlocked ? 'is-unlocked' : 'is-locked'}">${b.unlocked ? '✓' : esc(b.progress)}</span>
                   </div>
-                `).join('')}
+                </div>
               </div>
             </div>
 
@@ -7677,14 +8195,6 @@
             <div>
               <div class="st-group-label">Guidance &amp; About</div>
               <div class="st-group-card">
-                <button type="button" class="st-row" id="stReplayOnboardingBtn">
-                  <div>
-                    <div>Philosophy &amp; Onboarding</div>
-                    <div class="st-row-sub">Replay intro &amp; language setup</div>
-                  </div>
-                  <span class="text-xs text-[#FAF5EB]/60">View ›</span>
-                </button>
-
                 <button type="button" class="st-row" id="stResetProgressBtn">
                   <div>
                     <div>Reset Test Progress</div>
@@ -7695,7 +8205,7 @@
 
                 <button type="button" class="st-row" id="stAboutBtn">
                   <div>
-                    <div>About Field Archive</div>
+                    <div>About Nene</div>
                     <div class="st-row-sub">Core philosophy &amp; version v1.0</div>
                   </div>
                   <span class="text-xs text-[#FAF5EB]/60">v1.0 ›</span>
@@ -7729,7 +8239,7 @@
           ` : state.settingsModal === 'about' ? `
             <div class="st-modal-backdrop" id="stModalBackdrop">
               <div class="st-modal-card">
-                <div class="st-modal-title text-lg font-bold">Field Archive · v1.0</div>
+                <div class="st-modal-title text-lg font-bold">Nene · v1.0</div>
                 <p class="text-sm text-[#5C5751] leading-relaxed">Language lives in real moments, not sterile flashcards. Capture scenes with your Polaroid lens, reflect honestly on how each round felt, and curate mastered memories onto your museum wall.</p>
                 <div class="flex justify-end">
                   <button type="button" id="stModalCancel" class="px-4 py-2 rounded-xl bg-[#3D7A5E] text-[#FAF5EB] text-sm font-bold">Close</button>
@@ -7793,21 +8303,6 @@
               </div>
             `;
           })() : ''}
-          ${state.onboardingOpen ? `
-            <div class="st-modal-backdrop" id="stModalBackdrop">
-              <div class="st-modal-card">
-                <div class="st-modal-title text-xl font-bold">Welcome to Field Archive</div>
-                <p class="text-sm text-[#5C5751] leading-relaxed">1. Shoot a Polaroid of a real moment.<br/>2. Speak, test with local AI, and recall from memory.<br/>3. Rate your gut feeling honestly on the U-arc before seeing the verdict.</p>
-                <div class="pt-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[#6B665F] mb-1.5">Choose Target Language</div>
-                  <div class="flex gap-2">
-                    ${langBtns.map(b => `<button type="button" class="flex-1 py-2 rounded-xl text-xs font-bold border ${s.targetLang === b.code ? 'bg-[#A64F3A] text-[#FAF5EB] border-[#A64F3A]' : 'bg-[#EFE8D8] text-[#3B3835] border-[#D8CEBC]'}" data-ob-lang="${b.code}">${b.label}</button>`).join('')}
-                  </div>
-                </div>
-                <button type="button" id="stCloseOnboarding" class="w-full py-2.5 rounded-xl bg-[#3D7A5E] text-[#FAF5EB] text-sm font-bold mt-1">Begin Exploring →</button>
-              </div>
-            </div>
-          ` : ''}
         </div>
       `;
     }
@@ -7904,6 +8399,53 @@
     // =========================================================================
     // 8. MODALS
     // =========================================================================
+    function deleteAlbumImmediately(album) {
+      if (!album) return;
+      const removedIds = new Set((state.cards || []).filter(c => c.albumId === album.id).map(c => c.id));
+      state.albums = (state.albums || []).filter(a => a.id !== album.id);
+      state.cards = (state.cards || []).filter(c => c.albumId !== album.id);
+      state.clips = (state.clips || [null, null, null]).map(cid => removedIds.has(cid) ? null : cid);
+      if (state.deckAlbumId === album.id) state.deckAlbumId = null;
+      curtain.dataSig = '__force_rebuild_' + Date.now();
+      saveState();
+      playSFX('paper');
+      showToast(`Deleted “${album.name}”`, 'dark');
+      render();
+    }
+
+    function openDeleteAlbumModal(album) {
+      if (!album) return;
+      const cardCount = (state.cards || []).filter(c => c.albumId === album.id).length;
+      const modal = document.getElementById('modalRoot');
+      modal.className = 'absolute inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-6';
+      modal.innerHTML = `
+        <div class="w-full bg-[#FAF5EB] border-2 border-[#7C6850] p-5 shadow-2xl space-y-4 text-[#2D251E]" style="border-radius:14px 18px 15px 17px / 17px 14px 18px 15px;">
+          <div class="serif-font text-lg font-semibold text-[#8E2E27]">Delete Album?</div>
+          <p class="text-sm text-[#5C5751] leading-relaxed">
+            Delete <strong>“${esc(album.name)}”</strong> and its ${cardCount} card${cardCount === 1 ? '' : 's'} from your current language archive?
+          </p>
+          <div class="flex gap-2 justify-end pt-1">
+            <button type="button" id="btnCancelDelAlb" class="px-4 py-2 rounded-xl bg-[#EFE8D8] text-sm font-bold text-[#2D251E]">Cancel</button>
+            <button type="button" id="btnConfirmDelAlb" class="px-4 py-2 rounded-xl bg-[#A64F3A] text-[#FAF5EB] text-sm font-bold">Delete</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('btnCancelDelAlb').onclick = closeModal;
+      document.getElementById('btnConfirmDelAlb').onclick = () => {
+        const removedIds = new Set((state.cards || []).filter(c => c.albumId === album.id).map(c => c.id));
+        state.albums = (state.albums || []).filter(a => a.id !== album.id);
+        state.cards = (state.cards || []).filter(c => c.albumId !== album.id);
+        state.clips = (state.clips || [null, null, null]).map(cid => removedIds.has(cid) ? null : cid);
+        if (state.deckAlbumId === album.id) state.deckAlbumId = null;
+        if (typeof curtain !== 'undefined') curtain.dataSig = '';
+        saveState();
+        closeModal();
+        playSFX('paper');
+        showToast(`Deleted "${album.name}"`, 'dark');
+        render();
+      };
+    }
+
     function openNewAlbumModal() {
       const modal = document.getElementById('modalRoot');
       modal.className = 'absolute inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-6';
@@ -8263,12 +8805,18 @@
         else if (nextOv === 'word_test') ov.innerHTML = renderWordTestOverlay();
         else if (nextOv === 'dialogue_test') ov.innerHTML = renderDialogueTestOverlay();
         else if (nextOv === 'settings') {
+          const prevScrollEl = ov.querySelector('.st-scroll');
+          const savedScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
           ov.innerHTML = renderSettingsOverlay();
+          const newScrollEl = ov.querySelector('.st-scroll');
+          if (newScrollEl && __prevOverlay === 'settings') {
+            newScrollEl.scrollTop = savedScrollTop;
+          }
           if (__prevOverlay !== 'settings' && ov.firstElementChild) {
             ov.firstElementChild.animate([
               { transform: 'translate3d(100%, 0, 0)' },
               { transform: 'translate3d(0, 0, 0)' }
-            ], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            ], { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
           }
         }
 
@@ -8333,16 +8881,29 @@
       const backBtn = document.getElementById('btnSettingsBack');
       if (backBtn) backBtn.onclick = () => {
         playSFX('flip');
+        let closed = false;
+        const finishClose = () => {
+          if (closed) return;
+          closed = true;
+          state.overlay = null;
+          state.settingsModal = null;
+          state.weeklyCardOpen = false;
+          render();
+        };
         const shell = document.getElementById('stShell');
         if (shell && shell.animate && state.settings.animationsEnabled) {
-          const anim = shell.animate([
-            { transform: 'translate3d(0, 0, 0)' },
-            { transform: 'translate3d(100%, 0, 0)' }
-          ], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-          anim.onfinish = () => { state.overlay = null; render(); };
+          try {
+            const anim = shell.animate([
+              { transform: 'translate3d(0, 0, 0)' },
+              { transform: 'translate3d(100%, 0, 0)' }
+            ], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+            anim.onfinish = finishClose;
+            setTimeout(finishClose, 290);
+          } catch (_) {
+            finishClose();
+          }
         } else {
-          state.overlay = null;
-          render();
+          finishClose();
         }
       };
 
@@ -8400,14 +8961,27 @@
       const aboutBtn = document.getElementById('stAboutBtn');
       if (aboutBtn) aboutBtn.onclick = () => { state.settingsModal = 'about'; render(); };
 
-      const replayOb = document.getElementById('stReplayOnboardingBtn');
-      if (replayOb) replayOb.onclick = () => { state.onboardingOpen = true; render(); };
+      const badgesToggle = document.getElementById('stBadgesToggle');
+      if (badgesToggle) badgesToggle.onclick = () => {
+        playSFX('key');
+        state.badgesExpanded = !state.badgesExpanded;
+        const acc = document.getElementById('stBadgesAccordion');
+        if (acc) acc.classList.toggle('is-open', state.badgesExpanded);
+      };
+
+      const closeSettingsModalAnimated = (cb) => {
+        const bd = document.getElementById('stModalBackdrop') || document.getElementById('wcModalBackdrop');
+        if (bd) {
+          bd.classList.add('is-exiting');
+          setTimeout(() => { cb(); render(); }, 200);
+        } else {
+          cb();
+          render();
+        }
+      };
 
       const mCancel = document.getElementById('stModalCancel');
-      if (mCancel) mCancel.onclick = () => { state.settingsModal = null; render(); };
-
-      const mCloseOb = document.getElementById('stCloseOnboarding');
-      if (mCloseOb) mCloseOb.onclick = () => { state.onboardingOpen = false; playSFX('chime'); render(); };
+      if (mCancel) mCancel.onclick = () => closeSettingsModalAnimated(() => { state.settingsModal = null; });
 
       const mConfirmProg = document.getElementById('stModalConfirmResetProg');
       if (mConfirmProg) mConfirmProg.onclick = () => {
@@ -8456,8 +9030,14 @@
       const wcClose = document.getElementById('wcCloseBtn');
       if (wcClose) wcClose.onclick = () => {
         playSFX('key');
-        state.weeklyCardOpen = false;
-        render();
+        const bd = document.getElementById('wcModalBackdrop');
+        if (bd) {
+          bd.classList.add('is-exiting');
+          setTimeout(() => { state.weeklyCardOpen = false; render(); }, 200);
+        } else {
+          state.weeklyCardOpen = false;
+          render();
+        }
       };
       document.querySelectorAll('[data-wc-day]').forEach(btn => {
         btn.onclick = () => {
@@ -8681,6 +9261,7 @@
               stamped: false,
               inClip: false
             });
+      saveState();
             state.overlay = null;
             showToast('Polaroid developed & added to album', 'gold');
             render();
@@ -8816,7 +9397,7 @@
           if (!diaryBody || !card) return;
           const weather = card.weather || '☀️';
           const mood = card.mood || '☕';
-          const loc = card.location || '📍 Field Archive';
+          const loc = card.location || '📍 Nene';
           const phrase = card.type === 'word' ? card.content : card.standardReply;
 
           const wBtns = ['☀️', '☁️', '🌧️'].map(w =>
@@ -10061,48 +10642,6 @@
         }, 280);
       }
     };
-
-    // =========================================================================
-    // 11. EXTERNAL UTILITY BAR HANDLERS
-    // =========================================================================
-    document.getElementById('btnSoundToggle').onclick = () => {
-      soundEnabled = !soundEnabled;
-      document.getElementById('btnSoundToggle').textContent = soundEnabled ? '🔊 Sound' : '🔇 Mute';
-    };
-
-    document.getElementById('btnResetAll').onclick = () => {
-      closeModal();
-      if (!drState.isBusy) closeDarkroomCapture();
-      state = createInitialState();
-      curtain.mounted = false;
-      curtain.activeTrack = 'words';
-      curtain.dataSig = '';
-      curtain.tracks.words.x = curtain.tracks.words.targetX = 0;
-      curtain.tracks.scenes.x = curtain.tracks.scenes.targetX = 0;
-      museumPhys.x = museumPhys.targetX = 0;
-      museumPhys.corridorSig = '';
-      showToast('Desk & gallery reset', 'dark');
-      render();
-    };
-
-    document.getElementById('btnQuickFillClips').onclick = () => {
-      closeModal();
-      state.overlay = null;
-      state.camera = 'desk';
-      state.clips = [null, null, null];
-      state.museum.frames = [null, null, null];
-      state.museum.selectedFrameIdx = null;
-      state.cards.forEach(c => { c.inClip = false; });
-      state.cards.slice(0, 3).forEach((c, i) => {
-        c.stamped = true;
-        c.inClip = true;
-        state.clips[i] = c.id;
-      });
-      playSFX('chime');
-      showToast('All 3 seals filled! Tap the pass or gold seal to curate', 'gold');
-      render();
-    };
-
 
     // =========================================================================
     // 12. GLOBAL DISNEY 12-PRINCIPLES BUTTON ANIMATION ENGINE
